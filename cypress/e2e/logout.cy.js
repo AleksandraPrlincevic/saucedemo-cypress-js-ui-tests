@@ -16,6 +16,6 @@ describe('SauceDemo logout', ()=>{
         headerComponent.clickBurgerMenu();
         navigationMenuComponent.clickLogout();
         cy.url().should('eql', 'https://www.saucedemo.com/')
-        loginPage.loginButton.should('not.be.visible');
+        loginPage.loginButton.should('be.visible');
     })
 })
