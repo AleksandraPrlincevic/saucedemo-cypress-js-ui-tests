@@ -15,4 +15,8 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npx cypress run
-
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
