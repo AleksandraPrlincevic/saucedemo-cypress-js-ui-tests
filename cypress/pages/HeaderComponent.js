@@ -7,9 +7,12 @@ export default class HeaderComponent {
         return cy.get('[data-test="shopping-cart-badge"]')
     }
     get burgerMenu(){
-        return cy.get('#react-burger-menu-button')
+        return cy.get('#react-burger-menu-btn')
     }
     clickCartIcon(){
         this.cartIcon.click();
+    }
+    clickBurgerMenu(){
+        this.burgerMenu.click();
     }
 }
