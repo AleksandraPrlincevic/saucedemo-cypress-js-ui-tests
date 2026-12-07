@@ -13,3 +13,4 @@ cypress/screenshots/
 cypress/videos/
 .idea/
 cypress-first-project.iml
+cypress.env.json
