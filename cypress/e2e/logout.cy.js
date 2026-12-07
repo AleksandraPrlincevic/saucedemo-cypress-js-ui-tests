@@ -9,8 +9,10 @@ const loginPage = new LoginPage();
 describe('SauceDemo logout', ()=>{
     beforeEach(()=> {
         cy.visit('https://www.saucedemo.com/')
-        cy.login(loginData.validLogins.username,
-            loginData.validLogins.password)
+        cy.env(['PASSWORD']).then(({PASSWORD}) => {
+            cy.login(loginData.validLogins.username,
+               PASSWORD)
+        })
     })
     it('User can logout', ()=> {
         headerComponent.clickBurgerMenu();

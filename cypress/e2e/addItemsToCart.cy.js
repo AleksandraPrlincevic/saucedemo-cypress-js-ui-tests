@@ -13,8 +13,10 @@ const cartIconComponent = new CartItemComponent();
   describe('SauceDemo add items', ()=>{
       beforeEach(()=>{
           cy.visit('https://www.saucedemo.com/');
-          cy.login(loginData.validLogins.username,
-                   loginData.validLogins.password);
+          cy.env(['PASSWORD']).then(({PASSWORD}) => {
+              cy.login(loginData.validLogins.username,
+                 PASSWORD);
+          })
       });
         it('Adds one item to the Cart', ()=>{
             let itemName;
