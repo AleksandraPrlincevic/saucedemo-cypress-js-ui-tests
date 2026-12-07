@@ -6,9 +6,11 @@ const inventoryPage = new InventoryPage()
 describe('SauceDemo sort items', ()=> {
     beforeEach(() => {
         cy.visit('https://www.saucedemo.com/');
-        cy.login(loginData.validLogins.username,
-            loginData.validLogins.password);
-    });
+        cy.env(['PASSWORD']).then(({PASSWORD}) => {
+            cy.login(loginData.validLogins.username,
+                PASSWORD)
+        })
+    })
     it('Sorts items from low to high price on Inventory page', () => {
        inventoryPage.clickSortingButton()
        inventoryPage.selectSortFromLowToHighPrice()

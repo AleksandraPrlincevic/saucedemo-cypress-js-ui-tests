@@ -13,8 +13,10 @@ const cartIconComponent = new CartItemComponent();
 describe('Saucedemo remove items', ()=> {
     beforeEach(() => {
         cy.visit('https://www.saucedemo.com/');
-        cy.login(loginData.validLogins.username,
-            loginData.validLogins.password);
+        cy.env(['PASSWORD']).then(({PASSWORD}) => {
+            cy.login(loginData.validLogins.username,
+                PASSWORD)
+        })
         cy.addMultipleRandomItems(4);
     })
     it('Removes all items from cart', () => {

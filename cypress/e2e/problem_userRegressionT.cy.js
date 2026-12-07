@@ -9,7 +9,9 @@ const cartPage = new CartPage()
 describe('problem_user known bugs - tests pass if bugs still exist', ()=>{
     beforeEach(()=>{
         cy.visit('https://www.saucedemo.com/')
-        cy.login('problem_user', loginData.validLogins.password)
+        cy.env(['PASSWORD']).then(({PASSWORD})=> {
+            cy.login('problem_user', PASSWORD)
+        })
     })
    it('Does not display the proper image for each item (but the same wrong one)', ()=>{
         inventoryPage.getItemsImgs()
