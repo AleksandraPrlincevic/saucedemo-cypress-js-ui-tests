@@ -1,5 +1,4 @@
 import loginData from '../fixtures/LoginData.json';
-
 import InventoryPage from "../pages/InventoryPage";
 const inventoryPage = new InventoryPage()
 

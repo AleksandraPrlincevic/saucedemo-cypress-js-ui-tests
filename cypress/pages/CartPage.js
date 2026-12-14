@@ -6,10 +6,6 @@ export default class CartPage {
         this.header = new HeaderComponent();
     }
 
-    getHeader() {
-        return this.header;
-    }
-
     get cartItemsList() {
         return cy.get('[data-test="inventory-item"]');
     }

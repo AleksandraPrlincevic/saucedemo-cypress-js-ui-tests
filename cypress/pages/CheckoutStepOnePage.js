@@ -4,9 +4,6 @@ export default class checkoutStepOnePage {
     constructor() {
         this.header = new HeaderComponent();
 }
-   getHeader() {
-        return this.header;
-   }
    get firstNameField(){
         return cy.get('#first-name')
    }

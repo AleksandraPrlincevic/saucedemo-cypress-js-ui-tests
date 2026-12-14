@@ -6,10 +6,6 @@ export default class InventoryPage {
         this.header = new HeaderComponent();
     }
 
-    getHeader() {
-        return this.header;
-    }
-
     getInventoryItemsList() {
         return cy.get('[data-test="inventory-item"]')
     }

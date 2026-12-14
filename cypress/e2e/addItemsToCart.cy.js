@@ -1,12 +1,10 @@
 import InventoryPage from "../pages/InventoryPage";
 import ItemComponent from "../pages/ItemComponent";
 import loginData from '../fixtures/LoginData.json';
-import HeaderComponent from "../pages/HeaderComponent";
 import CartPage from "../pages/CartPage";
 import CartItemComponent from "../pages/CartItemComponent";
 
 const inventoryPage = new InventoryPage();
-const headerComponent = new HeaderComponent();
 const cartPage = new CartPage();
 const cartIconComponent = new CartItemComponent();
 
@@ -29,10 +27,10 @@ const cartIconComponent = new CartItemComponent();
                  //itemPhoto = item.inventoryItemPhoto.attr('src');
                  item.clickAddToCartButton();
             })
-            inventoryPage.getHeader().cartIconBadge
+            inventoryPage.header.cartIconBadge
                 .should('be.visible')
                 .and('have.text', '1');
-            headerComponent.clickCartIcon();
+            inventoryPage.header.clickCartIcon();
              cartPage.getFirstCartItemComponent()
                  .then((item)=>{
                    cy.wrap(item.cartItemName).should('have.text', itemName);
@@ -47,10 +45,10 @@ const cartIconComponent = new CartItemComponent();
               item.clickAddToCartButton();
               addedItemsList.push({name:item.inventoryItemName.text(), price: item.inventoryItemPrice.text()});
           })
-          headerComponent.cartIconBadge
+          inventoryPage.header.cartIconBadge
               .should('be.visible')
               .and('have.text', '4')
-              headerComponent.clickCartIcon()
+          inventoryPage.header.clickCartIcon()
               cartPage.makeCartItemComponentsFromList().then((items)=>{
               expect(items).to.have.length( addedItemsList.length)
               items.forEach((item)=> {

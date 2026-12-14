@@ -2,8 +2,6 @@ import loginData from '../fixtures/LoginData.json';
 
 import InventoryPage from "../pages/InventoryPage";
 const inventoryPage = new InventoryPage()
-import HeaderComponent from "../pages/HeaderComponent";
-const headerComponent = new HeaderComponent()
 import CartPage from "../pages/CartPage";
 const cartPage = new CartPage()
 describe('problem_user known bugs - tests pass if bugs still exist', ()=>{
@@ -55,7 +53,7 @@ describe('problem_user known bugs - tests pass if bugs still exist', ()=>{
 
     it('Does not add all items to cart from Inventory page, some "Add to cart" buttons do not function', ()=>{
         inventoryPage.clickAddToCartButtons()
-        headerComponent.cartIconBadge.invoke('text')
+        inventoryPage.header.cartIconBadge.invoke('text')
             .should('not.equal', '6')
         inventoryPage.getAddToCartButtons()
             .then(($buttons)=>{
