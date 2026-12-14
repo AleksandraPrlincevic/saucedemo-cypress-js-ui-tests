@@ -3,9 +3,7 @@ export default class CheckoutStepTwoPage {
     constructor(){
         this.header = new HeaderComponent();
     }
-    getHeader(){
-        return this.header;
-    }
+
     get finishButton(){
         return cy.get('#finish')
     }

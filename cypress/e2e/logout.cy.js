@@ -1,10 +1,10 @@
-import HeaderComponent from "../pages/HeaderComponent";
-const headerComponent = new HeaderComponent();
 import loginData from '../fixtures/LoginData.json';
 import NavigationMenuComponent from "../pages/NavigationMenuComponent";
 const navigationMenuComponent = new NavigationMenuComponent();
 import LoginPage from "../pages/LoginPage";
 const loginPage = new LoginPage();
+import InventoryPage from "../pages/InventoryPage";
+const inventoryPage = new InventoryPage();
 
 describe('SauceDemo logout', ()=>{
     beforeEach(()=> {
@@ -15,7 +15,7 @@ describe('SauceDemo logout', ()=>{
         })
     })
     it('User can logout', ()=> {
-        headerComponent.clickBurgerMenu();
+        inventoryPage.header.clickBurgerMenu();
         navigationMenuComponent.clickLogout();
         cy.url().should('eql', 'https://www.saucedemo.com/')
         loginPage.loginButton.should('be.visible');

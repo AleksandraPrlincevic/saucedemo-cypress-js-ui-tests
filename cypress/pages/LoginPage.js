@@ -1,4 +1,3 @@
-import HeaderComponent from "./HeaderComponent";
 
 export default class LoginPage {
 

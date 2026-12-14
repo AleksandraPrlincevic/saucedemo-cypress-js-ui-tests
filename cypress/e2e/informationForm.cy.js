@@ -7,7 +7,6 @@ import CheckoutStepOnePage from "../pages/CheckoutStepOnePage";
 import CheckoutStepTwoPage from "../pages/CheckoutStepTwoPage";
 
 const inventoryPage = new InventoryPage();
-const headerComponent = new HeaderComponent;
 const cartPage = new CartPage();
 const checkoutStepOnePage = new CheckoutStepOnePage();
 const checkoutStepTwoPage = new CheckoutStepTwoPage();
@@ -23,7 +22,7 @@ describe('SauceDemo Information form', ()=> {
                 })
         })
 
-        headerComponent.clickCartIcon();
+        inventoryPage.header.clickCartIcon();
         cartPage.clickCheckoutButton();
     })
     it('Navigates to Checkout Overview after submitting valid information', ()=> {
