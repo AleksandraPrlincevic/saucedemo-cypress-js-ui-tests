@@ -14,6 +14,10 @@ export default class CartPage {
         return cy.get('[data-test="inventory-item"]');
     }
 
+    get checkoutButton(){
+        return cy.get('#checkout');
+    }
+
     makeCartItemComponentsFromList() {
         let cartComponentsList = [];
         return this.cartItemsList.each(item => {
@@ -29,4 +33,9 @@ export default class CartPage {
                 return new CartItemComponent(cartItem)
             })
     }
+
+    clickCheckoutButton(){
+        this.checkoutButton.click();
+    }
+
 }
