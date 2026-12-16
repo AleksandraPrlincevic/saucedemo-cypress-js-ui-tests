@@ -1,4 +1,5 @@
 import HeaderComponent from "./HeaderComponent";
+
 export default class CheckoutStepTwoPage {
     constructor(){
         this.header = new HeaderComponent();
@@ -9,6 +10,9 @@ export default class CheckoutStepTwoPage {
     }
     get selectedItem(){
         return cy.get('.cart_item_label')
+    }
+    get itemsPrice(){
+        return cy.get('[data-test ="subtotal-label"]')
     }
     get totalPrice(){
         return cy.get('[data-test="total-label"]')
