@@ -60,7 +60,7 @@ export default class InventoryPage {
 
     getRandomItemComponents(numberOfItems){
         let chosenIndexes=[];
-        let chosenItems=[];
+        let chosenItemsComponents=[];
         return this.getInventoryItemsList()
             .then((items)=>{
                 while(chosenItems.length < numberOfItems) {
@@ -71,7 +71,7 @@ export default class InventoryPage {
                         chosenItems.push(new ItemComponent(el));
                     }
                 }
-                 return chosenItems;
+                 return chosenItemsComponents;
             })
     }
 

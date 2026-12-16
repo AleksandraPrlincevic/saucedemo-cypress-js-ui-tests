@@ -26,10 +26,8 @@ describe('SauceDemo Information form', ()=> {
         cartPage.clickCheckoutButton();
     })
     it('Navigates to Checkout Overview after submitting valid information', ()=> {
-        checkoutStepOnePage.firstNameField.type(informationForm.validInfo.firstName);
-        checkoutStepOnePage.lastNameField.type(informationForm.validInfo.lastName);
-        checkoutStepOnePage.zipCode.type(informationForm.validInfo.zipCode);
-        checkoutStepOnePage.clickContinueButton();
+       checkoutStepOnePage.fillInInfoForm(informationForm.validInfo.firstName, informationForm.validInfo.lastName,
+           informationForm.validInfo.zipCode)
         cy.url().should('eql', 'https://www.saucedemo.com/checkout-step-two.html');
         checkoutStepTwoPage.finishButton.should('be.visible');
         checkoutStepTwoPage.selectedItem.should('be.visible');
