@@ -1,4 +1,9 @@
+import NavigationMenuComponent from "./NavigationMenuComponent";
+
 export default class HeaderComponent {
+    constructor(){
+        this.navigationMenu = new NavigationMenuComponent()
+    }
 
     get cartIcon(){
         return cy.get('[data-test="shopping-cart-link"]')
