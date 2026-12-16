@@ -12,7 +12,14 @@ export default class NavigationMenuComponent {
     get resetAppState() {
         return cy.get('#reset_sidebar_link')
     }
+    get closeMenuButton(){
+        return cy.get('#react-burger-cross-btn')
+    }
+
     clickLogout(){
         this.logout.click();
+    }
+    clickCloseMenuButton(){
+        this.closeMenuButton.click()
     }
 }
