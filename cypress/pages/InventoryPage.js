@@ -60,18 +60,18 @@ export default class InventoryPage {
 
     getRandomItemComponents(numberOfItems){
         let chosenIndexes=[];
-        let chosenItems=[];
+        let chosenItemsComponents=[];
         return this.getInventoryItemsList()
             .then((items)=>{
-                while(chosenItems.length < numberOfItems) {
+                while(chosenItemsComponents.length < numberOfItems) {
                     let randomIndex = Math.floor(Math.random() * items.length);
                     if (!chosenIndexes.includes(randomIndex)) {
                         chosenIndexes.push(randomIndex);
                         const el = items.eq(randomIndex);
-                        chosenItems.push(new ItemComponent(el));
+                        chosenItemsComponents.push(new ItemComponent(el));
                     }
                 }
-                 return chosenItems;
+                 return chosenItemsComponents;
             })
     }
 

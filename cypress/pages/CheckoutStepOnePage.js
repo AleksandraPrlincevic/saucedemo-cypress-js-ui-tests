@@ -10,7 +10,7 @@ export default class checkoutStepOnePage {
    get lastNameField(){
         return cy.get('#last-name')
    }
-   get zipCode(){
+   get zipCodeField(){
         return cy.get('#postal-code')
    }
    get continueButton(){
@@ -18,5 +18,11 @@ export default class checkoutStepOnePage {
    }
    clickContinueButton(){
         this.continueButton.click()
+   }
+   fillInInfoForm(firstName, lastName, zipCode){
+       this.firstNameField.type(firstName);
+       this.lastNameField.type(lastName);
+       this.zipCodeField.type(zipCode);
+       this.clickContinueButton();
    }
 }
