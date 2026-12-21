@@ -57,8 +57,11 @@ describe ('Checkout Step Two - Overview & Price Calculation', ()=> {
                 expectedPrice += itemsPriceList[x];
             }
             checkoutStepTwoPage.itemsPrice.should('include.text', expectedPrice);
-            let totalPrice = Math.round(expectedPrice * 108)/100;
-            checkoutStepTwoPage.totalPrice.should('include.text', totalPrice);
+            let expectedTotalPrice = Math.round(expectedPrice * 1.08*100)/100;
+            checkoutStepTwoPage.totalPrice.invoke('text').then((text)=> {
+                const actualTotalPrice = Number(text.replace(/[^0-9.]/g, ''));
+                expect(actualTotalPrice).to.equal(expectedTotalPrice);
+            })
         })
     })
 
