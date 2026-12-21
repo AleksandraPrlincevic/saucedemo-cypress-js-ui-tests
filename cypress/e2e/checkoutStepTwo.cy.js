@@ -30,11 +30,36 @@ describe ('Checkout Step Two - Overview & Price Calculation', ()=> {
         cy.then(()=> {
             checkoutStepTwoPage.itemsPrice.should('include.text',itemPrice);
             const itemPriceNumber = Number(itemPrice.replace(/[^0-9.]/g, ''));
-            const expectedTotalPrice = Number((itemPriceNumber*1.08).toFixed(2));
+            const expectedTotalPrice = Math.round(itemPriceNumber*1.08*100)/100;
             checkoutStepTwoPage.totalPrice.invoke('text').then((text)=> {
                const itemsTotalPriceNumber = Number((text.replace(/[^0-9.]/g, '')));
                expect(itemsTotalPriceNumber).to.equal(expectedTotalPrice)
            })
         })
     })
+    it('Calculates total of three selected items plus tax', ()=> {
+        let itemsPriceList = [];
+        inventoryPage.getRandomItemComponents(3)
+            .then((items)=> {
+                items.forEach((item)=> {
+                    const price = Number(item.inventoryItemPrice.text().replace(/[^0-9.]/g, ''));
+                    itemsPriceList.push(price);
+                    item.clickAddToCartButton();
+                })
+            })
+        inventoryPage.header.clickCartIcon();
+        cartPage.clickCheckoutButton();
+        checkoutStepOnePage.fillInInfoForm(informationForm.validInfo.firstName, informationForm.validInfo.lastName,
+            informationForm.validInfo.zipCode);
+        cy.then(()=> {
+            let expectedPrice=0;
+            for(let x=0; x<itemsPriceList.length; x++){
+                expectedPrice += itemsPriceList[x];
+            }
+            checkoutStepTwoPage.itemsPrice.should('include.text', expectedPrice);
+            let totalPrice = Math.round(expectedPrice * 108)/100;
+            checkoutStepTwoPage.totalPrice.should('include.text', totalPrice);
+        })
+    })
+
 })
