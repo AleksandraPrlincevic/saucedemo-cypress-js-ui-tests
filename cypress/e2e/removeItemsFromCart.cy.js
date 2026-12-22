@@ -29,4 +29,18 @@ describe('Saucedemo remove items', ()=> {
         cartPage.cartItemsList
             .should('not.exist')
     })
+    it('Removes random items from cart', ()=> {
+        inventoryPage.header.clickCartIcon();
+        cartPage.removeChosenItems(3).then((deletedItemsInfo)=> {
+            deletedItemsInfo.forEach((item)=> {
+                cartPage.cartItemsList
+                    .find('[data-test="inventory-item-name"]')
+                    .should('not.contain', item.name);
+            })
+        })
+        cartPage.header.cartIcon
+            .should('have.text', '1');
+        cartPage.cartItemsList
+            .should('have.length', '1');
+    })
 })
