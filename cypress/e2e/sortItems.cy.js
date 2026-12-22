@@ -13,7 +13,7 @@ describe('SauceDemo sort items', ()=> {
     it('Sorts items from low to high price on Inventory page', () => {
        inventoryPage.clickSortingButton()
        inventoryPage.selectSortFromLowToHighPrice()
-        inventoryPage.getInventoryItemsPrice()
+        inventoryPage.inventoryItemsPrice
             .then(($prices)=>{
                const actualPrices = [...$prices].map(el=>parseFloat(el.innerText.replace('$','')));
                const expectedPrices = [...$prices].map(el=>parseFloat(el.innerText.replace('$',''))).sort((a,b)=> a-b);
@@ -23,7 +23,7 @@ describe('SauceDemo sort items', ()=> {
     it('Sorts items from high to low price on Inventory page',()=>{
         inventoryPage.clickSortingButton()
         inventoryPage.selectSortFromHighToLowPrice()
-        inventoryPage.getInventoryItemsPrice()
+        inventoryPage.inventoryItemsPrice
             .then(($prices)=>{
                 const actualPrices =[...$prices].map(el=> parseFloat(el.innerText.replace('$','')));
                 const expectedPrice =[...$prices].map(el=>parseFloat(el.innerText.replace('$', ''))).sort((a,b)=>b-a);
@@ -33,7 +33,7 @@ describe('SauceDemo sort items', ()=> {
     it('Sorts items from A to Z on Inventory page',()=>{
         inventoryPage.clickSortingButton()
         inventoryPage.selectSortFromAToZ()
-        inventoryPage.getInventoryItemsName()
+        inventoryPage.inventoryItemsName
             .then(($names)=>{
                 const actualNames =[...$names].map(el=> el.innerText);
                 const expectedNames =[...$names].map(el=>el.innerText).sort((a,b)=>a.localeCompare(b))//.sort()
@@ -43,7 +43,7 @@ describe('SauceDemo sort items', ()=> {
     it('Sorts items from Zto A on Inventory page', ()=>{
         inventoryPage.clickSortingButton()
         inventoryPage.selectSortFromZToA()
-        inventoryPage.getInventoryItemsName()
+        inventoryPage.inventoryItemsName
             .then(($names)=>{
                 const actualNames = [...$names].map(el=>el.innerText)
                 const expectedNames = [...$names].map(el=>el.innerText).sort((a,b)=>b.localeCompare(a))//.sort().reverse();

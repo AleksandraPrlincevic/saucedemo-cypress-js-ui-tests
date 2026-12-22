@@ -12,7 +12,7 @@ describe('problem_user known bugs - tests pass if bugs still exist', ()=>{
         })
     })
    it('Does not display the proper image for each item (but the same wrong one)', ()=>{
-        inventoryPage.getItemsImgs()
+        inventoryPage.itemsImgs
             .then(($imgs)=>{
                const imgSrcs = [...$imgs].map(img=>img.src)
                const uniques = new Set(imgSrcs) //kolekcija bez duplikata
@@ -23,7 +23,7 @@ describe('problem_user known bugs - tests pass if bugs still exist', ()=>{
     it('Does not sort items from Z to A', ()=>{
         inventoryPage.clickSortingButton()
         inventoryPage.selectSortFromZToA()
-        inventoryPage.getInventoryItemsName()
+        inventoryPage.inventoryItemsName
             .then(($names)=>{
                 const actualNames = [...$names].map(el=> el.innerText)
                 const expectedNames = [...$names].map(el=>el.innerText).sort().reverse()
@@ -33,7 +33,7 @@ describe('problem_user known bugs - tests pass if bugs still exist', ()=>{
     it('Does not sort items from low to high prices', ()=>{
         inventoryPage.clickSortingButton()
         inventoryPage.selectSortFromLowToHighPrice()
-        inventoryPage.getInventoryItemsPrice()
+        inventoryPage.inventoryItemsPrice
             .then(($prices)=>{
                 const actualPrices = [...$prices].map(el=> parseFloat(el.innerText.replace('$','')))
                 const expectedPrices = [...$prices].map(el=>parseFloat(el.innerText.replace('$',''))).sort((a,b)=>a-b)
@@ -43,7 +43,7 @@ describe('problem_user known bugs - tests pass if bugs still exist', ()=>{
     it('Does not sort items from high to low prices', ()=>{
         inventoryPage.clickSortingButton()
         inventoryPage.selectSortFromHighToLowPrice()
-        inventoryPage.getInventoryItemsPrice()
+        inventoryPage.inventoryItemsPrice
             .then(($prices)=>{
                 const actualPrices = [...$prices].map(el=>parseFloat(el.innerText.replace('$','')))
                 const expectedPrices = [...$prices].map(el=>parseFloat(el.innerText.replace('$',''))).sort((a,b)=>b-a)
@@ -55,7 +55,7 @@ describe('problem_user known bugs - tests pass if bugs still exist', ()=>{
         inventoryPage.clickAddToCartButtons()
         inventoryPage.header.cartIconBadge.invoke('text')
             .should('not.equal', '6')
-        inventoryPage.getAddToCartButtons()
+        inventoryPage.addToCartButtons
             .then(($buttons)=>{
             const allAreRemove = [...$buttons].every(text=>text.innerText==='Remove')
                 expect(allAreRemove).to.be.false
