@@ -34,9 +34,4 @@ Cypress.Commands.add('login',(username, password)=>{
     if (password !=='') {cy.get('#password').type(password)}
     cy.get('#login-button').click();
 });
-Cypress.Commands.add('addMultipleRandomItems',(x)=>{
-    const inventoryPage= new InventoryPage();
-    inventoryPage.getRandomItemComponents(4).each((item)=>{
-        item.clickAddToCartButton();
-    })
-})
+

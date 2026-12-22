@@ -75,4 +75,14 @@ export default class InventoryPage {
             })
     }
 
+    addMultipleRandomItems(x){
+        const addedItemsInfo = [];
+        return this.getRandomItemComponents(x).each((component)=>{
+            addedItemsInfo.push({name: component.inventoryItemName.text(), price: component.inventoryItemPrice.text()})
+            component.clickAddToCartButton();
+    }).then(()=> {
+        return addedItemsInfo;
+        })
+}
+
 }

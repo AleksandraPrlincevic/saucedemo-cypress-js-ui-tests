@@ -19,12 +19,10 @@ const cartIconComponent = new CartItemComponent();
         it('Adds one item to the Cart', ()=>{
             let itemName;
             let itemPrice;
-            let itemPhoto;
          inventoryPage.getRandomItemComponent()
              .then((item)=>{
                  itemName = item.inventoryItemName.text();
                  itemPrice = item.inventoryItemPrice.text();
-                 //itemPhoto = item.inventoryItemPhoto.attr('src');
                  item.clickAddToCartButton();
             })
             inventoryPage.header.cartIconBadge
@@ -35,28 +33,24 @@ const cartIconComponent = new CartItemComponent();
                  .then((item)=>{
                    cy.wrap(item.cartItemName).should('have.text', itemName);
                    cy.wrap(item.cartItemPrice).should('have.text', itemPrice);
-                   //cy.wrap(item.cartItemPhoto).should('have.attr', 'src', itemPhoto); Ne postoji photo na cartstranici
             })
         })
 
       it('Adds multiple random items to Cart',()=>{
-          let addedItemsList = [];
-          inventoryPage.getRandomItemComponents(4).each((item)=>{
-              item.clickAddToCartButton();
-              addedItemsList.push({name:item.inventoryItemName.text(), price: item.inventoryItemPrice.text()});
-          })
-          inventoryPage.header.cartIconBadge
-              .should('be.visible')
-              .and('have.text', '4')
-          inventoryPage.header.clickCartIcon()
+          inventoryPage.addMultipleRandomItems(4).then((addedItemsInfo)=>{
+              inventoryPage.header.cartIconBadge
+                  .should('be.visible')
+                  .and('have.text', '4')
+              inventoryPage.header.clickCartIcon()
               cartPage.makeCartItemComponentsFromList().then((items)=>{
-              expect(items).to.have.length( addedItemsList.length)
-              items.forEach((item)=> {
-                    let match = addedItemsList.find((it) =>
-                      it.name === item.cartItemName.text() && it.price === item.cartItemPrice.text());
-                          expect(match).to.exist;
-                      })
+                  expect(items).to.have.length( addedItemsInfo.length)
+                  items.forEach((item)=> {
+                      let match = addedItemsInfo.find(addedItem=>
+                          addedItem.name === item.cartItemName.text() && addedItem.price === item.cartItemPrice.text());
+                      expect(match).to.exist;
+                  })
               })
+          })
       })
   })
 

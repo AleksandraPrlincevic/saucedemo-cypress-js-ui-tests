@@ -15,7 +15,7 @@ describe('Saucedemo remove items', ()=> {
             cy.login(loginData.validLogins.username,
                 PASSWORD)
         })
-        cy.addMultipleRandomItems(4);
+        inventoryPage.addMultipleRandomItems(4);
     })
     it('Removes all items from cart', () => {
         inventoryPage.header.clickCartIcon()
