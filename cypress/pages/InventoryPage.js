@@ -6,13 +6,13 @@ export default class InventoryPage {
         this.header = new HeaderComponent();
     }
 
-    getInventoryItemsList() {
+    get inventoryItemsList() {
         return cy.get('[data-test="inventory-item"]')
     }
-    getInventoryItemsPrice(){
+    get inventoryItemsPrice(){
         return cy.get('[data-test="inventory-item-price"]')
     }
-    getInventoryItemsName(){
+    get inventoryItemsName(){
         return cy.get('[data-test="inventory-item-name"]')
     }
     get sortingButton(){
@@ -34,23 +34,23 @@ export default class InventoryPage {
         return cy.get('[data-test="product-sort-container"]').select("hilo")
     }
 
-    getItemsImgs(){
+    get itemsImgs(){
         return cy.get('.inventory_item_img img')
     }
-    getAddToCartButtons(){
+    get addToCartButtons(){
         return cy.get('.btn.btn_primary.btn_small.btn_inventory ')
     }
     clickAddToCartButtons(){
-        this.getAddToCartButtons()
+        this.addToCartButtons
             .each(($button)=> {cy.wrap($button).click()})
     }
     getChosenItemComponent(index) {
-        return this.getInventoryItemsList().eq(index).then((el) => {
+        return this.inventoryItemsList.eq(index).then((el) => {
             return new ItemComponent(el);
         })
     }
     getRandomItemComponent() {
-        return this.getInventoryItemsList()
+        return this.inventoryItemsList
             .then((items) => {
                 const randomIndex = Math.floor(Math.random() * items.length);
                 const el = items.eq(randomIndex);
@@ -61,7 +61,7 @@ export default class InventoryPage {
     getRandomItemComponents(numberOfItems){
         let chosenIndexes=[];
         let chosenItemsComponents=[];
-        return this.getInventoryItemsList()
+        return this.inventoryItemsList
             .then((items)=>{
                 while(chosenItemsComponents.length < numberOfItems) {
                     let randomIndex = Math.floor(Math.random() * items.length);
