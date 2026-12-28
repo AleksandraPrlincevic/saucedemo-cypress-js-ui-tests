@@ -15,6 +15,7 @@ is available here:  [Java/Selenium version of this project](https://github.com/A
 - JavaScript
 - Page Object Model (POM) design pattern
 - Run on Windows 11
+- GitHub Actions – CI for automated test execution
 
 ## Project Structure
 
@@ -23,15 +24,17 @@ is available here:  [Java/Selenium version of this project](https://github.com/A
 cypress/
 ├───e2e/                # Test spec files
 ├───fixtures/           # Test data (JSONs)
-├───pages/              # Page Objects and component classes
+├───pages/              # Page Objects and reusable components
 └───support/            # Custom commands and global config
 
+.github/
+└── workflows/          # GitHub Actions CI workflow
 ```
 ## How to run
 
 ### Prerequisites
 
-- Node.js 20.1 or newer, except odd-numbered versions (tested with v24.22.2)
+- Node.js 20.1 or newer (tested with v24.22.2)
 
 ### Installation
 
@@ -43,8 +46,9 @@ cd saucedemo-cypress-js-ui-tests
 npm install
 ```
 
-### Running the tests
+## Running the tests
 
+### Locally
 Open Cypress in interactive mode:
 
 ```bash
@@ -56,15 +60,23 @@ Or run all tests headlessly in the terminal:
 ```bash
 npx cypress run
 ```
+### Continuous Integration
+Automated test execution is configured through GitHub Actions.
+
 ## What's Covered
 
-19 automated tests across 5 spec files.
+24 automated tests across 8 spec files.
 
 - **Login** – valid/invalid credentials, locked-out user, required-field validation
+- **Logout** - logging out through the navigation menu
 - **Sorting** – price (low-high, high-low) and name (A-Z, Z-A) sorting on the Inventory page
 - **Cart** – adding and removing items from the cart
-- **`problem_user` regression suite** – a dedicated set of tests documenting known, existing bugs on the `problem_user` account (e.g. identical product images, non-functional sort/remove buttons). These tests are written to **pass while the bugs exist** and would need to be flipped once/if the underlying bugs are fixed.
+- **Checkout** - customer information form, order overview and total price calculation
+- **`problem_user` regression suite** – a dedicated set of tests documenting known, existing bugs on the `problem_user` 
+account (e.g. identical product images, non-functional sort/remove buttons). These tests are written to **pass while the 
+bugs exist** and should be updated once/if the underlying bugs are fixed.
 
 ## Notes
 
-This is a learning/portfolio project — some scenarios were chosen specifically to practice writing precise assertions and to explore edge cases (e.g. broken user accounts) beyond the standard "happy path".
+This is a learning/portfolio project — some scenarios were chosen specifically to practice writing precise assertions and 
+to explore edge cases (e.g. broken user accounts) beyond the standard "happy path".
